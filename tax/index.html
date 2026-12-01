@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>월세 세액공제·퇴직 건보료 30초 계산기 (2026년 귀속) | 세금 30초</title>
+<meta name="description" content="월세액과 총급여만 넣으면 2026년 귀속 월세 세액공제 환급액이 바로 나옵니다. 퇴직 후 건강보험 피부양자 유지·탈락도 소득과 재산으로 30초에 판정. 회원가입 없이 무료, 입력값은 서버로 전송되지 않습니다.">
+<link rel="canonical" href="https://dg4708-cmd.github.io/Balhaengjeon/tax/">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:type" content="website">
+<meta property="og:title" content="월세 세액공제·퇴직 건보료 30초 계산기">
+<meta property="og:description" content="월세 60만원이면 세금에서 얼마 돌아올까. 피부양자는 유지될까. 30초 안에 숫자로 확인하세요.">
+<meta property="og:url" content="https://dg4708-cmd.github.io/Balhaengjeon/tax/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%233182F6'/%3E%3Cpath d='M10 20.5l3.6 3.6L23 12' stroke='white' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/style.css?v=20261201a">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"세금 30초 — 월세 세액공제·퇴직 건보료 계산기",
+  "url":"https://dg4708-cmd.github.io/Balhaengjeon/tax/",
+  "applicationCategory":"FinanceApplication",
+  "operatingSystem":"Web",
+  "description":"2026년 귀속 월세 세액공제 예상 환급액과 퇴직 후 건강보험 피부양자 유지·탈락 여부를 입력값만으로 계산합니다.",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},
+  "publisher":{"@type":"Organization","name":"글로벌플로우"}
+}
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="index.html" aria-label="세금 30초 홈">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M6 12.8l3.4 3.4L18 7.6" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="brand-name">세금 30초</span>
+      <span class="brand-sub">by 글로벌플로우</span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="index.html" class="is-active">계산기</a>
+      <a href="guide.html">계산 기준</a>
+      <a href="about.html">소개</a>
+      <a href="privacy.html">개인정보</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow"><span class="dot"></span>2026년 귀속 기준 · 무료 · 회원가입 없음</span>
+    <h1>월세 60만원이면,<br>세금에서 <span class="accent">122만원</span>이 돌아옵니다.</h1>
+    <p class="lede">월세 세액공제와 퇴직 후 건강보험료, 두 가지만 계산합니다. 숫자를 넣으면 결과가 바로 나오고, 필요한 서류와 조건도 같이 보여드립니다. 입력한 값은 어디에도 저장되지 않습니다.</p>
+    <ul class="trust">
+      <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.2 4.2L19 6.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>국세청·공단 기준 반영</li>
+      <li><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v6c0 4.2-2.9 7.5-7 9-4.1-1.5-7-4.8-7-9V6l7-3z" stroke="currentColor" stroke-width="1.9"/></svg>계산은 내 브라우저에서만</li>
+      <li><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.9"/><path d="M12 8v4.5l3 1.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>결과까지 30초</li>
+    </ul>
+  </section>
+
+  <div class="tabs" role="tablist" aria-label="계산기 선택">
+    <button type="button" role="tab" id="tab-tax" aria-controls="panel-tax" aria-selected="true" data-tab="tax">월세 세액공제</button>
+    <button type="button" role="tab" id="tab-health" aria-controls="panel-health" aria-selected="false" data-tab="health">퇴직 건보료·피부양자</button>
+  </div>
+
+  <!-- ============ 1. 월세 세액공제 ============ -->
+  <section id="panel-tax" role="tabpanel" aria-labelledby="tab-tax" class="tool">
+    <div class="card pad">
+      <div class="card-head">
+        <h2 class="card-title"><span class="num">1</span>내 조건 넣기</h2>
+        <span class="mini">2026년에 낸 월세</span>
+      </div>
+
+      <div class="field">
+        <label for="rent">한 달 월세 <span class="unit">(원)</span></label>
+        <input id="rent" type="text" inputmode="numeric" autocomplete="off" placeholder="600,000" aria-describedby="rent-hint">
+        <p class="hint" id="rent-hint">관리비는 빼고, 임대차계약서에 적힌 월세만 넣으세요.</p>
+        <div class="chips" data-target="rent">
+          <button type="button" data-val="300000">30만</button>
+          <button type="button" data-val="500000">50만</button>
+          <button type="button" data-val="600000">60만</button>
+          <button type="button" data-val="800000">80만</button>
+          <button type="button" data-val="1000000">100만</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="months">올해 거주한 개월 수</label>
+        <select id="months">
+          <option value="12">12개월 (1~12월)</option>
+          <option value="11">11개월</option>
+          <option value="10">10개월</option>
+          <option value="9">9개월</option>
+          <option value="8">8개월</option>
+          <option value="7">7개월</option>
+          <option value="6">6개월</option>
+          <option value="5">5개월</option>
+          <option value="4">4개월</option>
+          <option value="3">3개월</option>
+          <option value="2">2개월</option>
+          <option value="1">1개월</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="salary">연 총급여 <span class="unit">(원)</span></label>
+        <input id="salary" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 38,000,000" aria-describedby="salary-hint">
+        <p class="hint" id="salary-hint">회사에서 받는 연봉이 아니라, 원천징수영수증의 <b>총급여</b>입니다. 5,500만원 이하면 17%, 8,000만원 이하면 15%가 적용됩니다.</p>
+        <div class="chips" data-target="salary">
+          <button type="button" data-val="28000000">2,800만</button>
+          <button type="button" data-val="38000000">3,800만</button>
+          <button type="button" data-val="55000000">5,500만</button>
+          <button type="button" data-val="70000000">7,000만</button>
+        </div>
+      </div>
+
+      <details class="adv">
+        <summary>소득 요건 더 정확히 (선택)</summary>
+        <label class="check">
+          <input type="checkbox" id="over45">
+          <span>총급여 말고 <b>종합소득금액이 4,500만원을 넘습니다</b><small>초과하면 17%가 아니라 15%로 계산됩니다.</small></span>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="over70">
+          <span><b>종합소득금액이 7,000만원을 넘습니다</b><small>총급여가 낮아도 공제 대상에서 빠집니다.</small></span>
+        </label>
+      </details>
+
+      <div class="self-check">
+        <p class="sc-title">이 네 가지는 결과와 별개로 꼭 맞아야 합니다</p>
+        <label class="check"><input type="checkbox" class="req"><span>세대주이고, 세대 전원이 무주택입니다</span></label>
+        <label class="check"><input type="checkbox" class="req"><span>계약서 주소로 <b>전입신고</b>가 되어 있습니다</span></label>
+        <label class="check"><input type="checkbox" class="req"><span>계약서 주소지 = 주민등록등본 주소지입니다</span></label>
+        <label class="check"><input type="checkbox" class="req"><span>전용 85㎡ 이하이거나 기준시가 4억원 이하 주택입니다</span></label>
+        <p class="sc-warn" id="reqWarn" hidden>체크하지 않은 항목이 있으면 공제를 못 받습니다. 먼저 그 항목부터 확인하세요.</p>
+      </div>
+    </div>
+
+    <div class="result-col">
+      <div class="card result" id="rentResult" aria-live="polite">
+        <p class="res-label">세금에서 돌아오는 돈 <span class="tag">지방소득세 포함</span></p>
+        <p class="res-big" id="r-total">—</p>
+        <p class="res-sub" id="r-sub">월세와 총급여를 넣으면 바로 계산됩니다.</p>
+
+        <div class="bars" id="r-bars" hidden>
+          <div class="bar-row"><span>소득세 공제</span><b id="r-tax">—</b></div>
+          <div class="bar-row"><span>개인지방소득세 10%</span><b id="r-local">—</b></div>
+        </div>
+
+        <dl class="rows" id="r-rows" hidden>
+          <div><dt>1년에 낸 월세</dt><dd id="r-annual">—</dd></div>
+          <div><dt>공제 대상 금액 <span class="em">연 1,000만원 한도</span></dt><dd id="r-base">—</dd></div>
+          <div><dt>적용 공제율</dt><dd id="r-rate">—</dd></div>
+          <div><dt>월 평균으로 나누면</dt><dd id="r-monthly">—</dd></div>
+        </dl>
+
+        <p class="fine" id="r-note">실제 환급액은 ① 12월 31일 기준 무주택 여부 ② 내 결정세액 ③ 회사 연말정산 처리에 따라 달라집니다. 여기 숫자는 '내야 할 세금이 그만큼 줄어든다'는 뜻입니다.</p>
+
+        <div class="btn-row">
+          <button type="button" class="btn primary" id="copyBtn">결과 복사</button>
+          <a class="btn ghost" href="#cta">서류 체크리스트</a>
+        </div>
+      </div>
+
+      <div class="card pad docs">
+        <div class="card-head">
+          <h3 class="card-title"><span class="num">2</span>연말정산 때 낼 서류 3종</h3>
+          <span class="mini" id="docCount">0 / 3</span>
+        </div>
+        <p class="muted">집주인 동의서, 인감, 확정일자는 필요 없습니다. 아래 셋만 있으면 됩니다.</p>
+        <label class="check doc"><input type="checkbox" class="docbox"><span>주민등록표등본<small>계약서와 같은 주소여야 합니다. 이사했다면 변동 이력 포함.</small></span></label>
+        <label class="check doc"><input type="checkbox" class="docbox"><span>임대차계약서 사본<small>임대인·주소·기간·월세가 보이는 면.</small></span></label>
+        <label class="check doc"><input type="checkbox" class="docbox"><span>월세 지급 증빙<small>계좌이체 내역, 무통장입금증, 현금영수증 중 하나.</small></span></label>
+        <p class="mini-note">이 3종은 홈택스 연말정산 간소화에 뜨지 않습니다. 1월에 칸이 비어 있어도 정상이고, 직접 준비해 회사에 내면 됩니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2. 퇴직 건보료 ============ -->
+  <section id="panel-health" role="tabpanel" aria-labelledby="tab-health" class="tool" hidden>
+    <div class="card pad">
+      <div class="card-head">
+        <h2 class="card-title"><span class="num">1</span>소득과 재산 넣기</h2>
+        <span class="mini">올해 기준, 연간 금액</span>
+      </div>
+      <p class="muted">배우자나 자녀의 직장 건강보험에 얹혀 있는 사람이 대상입니다. 금액을 모르면 0으로 두세요.</p>
+
+      <div class="field">
+        <label for="fin">이자 + 배당소득 <span class="unit">(연, 원)</span></label>
+        <input id="fin" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
+        <p class="hint">합계 1,000만원을 넘으면 <b>전액</b>이 소득에 잡힙니다. 1,000만원 이하면 빠집니다.</p>
+      </div>
+
+      <div class="field">
+        <label for="pen">공적연금소득 <span class="unit">(연, 원)</span></label>
+        <input id="pen" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
+        <p class="hint">국민연금·공무원연금 등 받은 금액 전부. 연금소득공제 전 금액입니다.</p>
+      </div>
+
+      <div class="field">
+        <label for="biz">사업소득 <span class="unit">(연, 원)</span></label>
+        <input id="biz" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
+        <label class="check tight"><input type="checkbox" id="bizReg"><span>사업자등록이 되어 있습니다<small>등록된 사업소득은 0원이어야 합니다. 미등록이면 500만원까지 인정됩니다.</small></span></label>
+      </div>
+
+      <div class="field">
+        <label for="prop">재산세 과세표준 합계 <span class="unit">(원)</span></label>
+        <input id="prop" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 320,000,000">
+        <p class="hint">집값이 아니라 재산세 고지서의 <b>과세표준</b>입니다. 위택스·정부24에서 확인됩니다.</p>
+      </div>
+
+      <details class="adv">
+        <summary>근로·기타소득도 있나요? (선택)</summary>
+        <div class="field">
+          <label for="work">근로소득 <span class="unit">(연, 원)</span></label>
+          <input id="work" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
+        </div>
+        <div class="field">
+          <label for="etc">기타소득 <span class="unit">(연, 원)</span></label>
+          <input id="etc" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
+        </div>
+      </details>
+    </div>
+
+    <div class="result-col">
+      <div class="card result" id="healthResult" aria-live="polite">
+        <p class="res-label">피부양자 자격 판정</p>
+        <p class="verdict" id="h-badge"><span class="badge wait">입력 대기</span></p>
+        <p class="res-mid" id="h-main">소득과 재산을 넣으면 바로 판정합니다.</p>
+        <div class="meter" id="h-meter" hidden>
+          <div class="meter-track"><span id="h-fill"></span></div>
+          <div class="meter-cap"><span>0</span><span id="h-cap">기준 2,000만원</span></div>
+        </div>
+        <ul class="reasons" id="h-reasons" hidden></ul>
+        <p class="fine" id="h-note">최종 판정은 국민건강보험공단이 합니다. 소득은 11월에 전년도 자료로, 재산은 6월 1일 기준으로 반영됩니다.</p>
+        <div class="btn-row">
+          <button type="button" class="btn primary" id="hCopy">결과 복사</button>
+          <a class="btn ghost" href="#cont">임의계속가입 비교</a>
+        </div>
+      </div>
+
+      <div class="card pad">
+        <div class="card-head">
+          <h3 class="card-title"><span class="num">2</span>재산 구간별 기준</h3>
+          <span class="mini">과세표준</span>
+        </div>
+        <table class="tbl">
+          <thead><tr><th>과세표준</th><th>소득 기준</th></tr></thead>
+          <tbody>
+            <tr><td>5억 4,000만원 이하</td><td>연 2,000만원 이하</td></tr>
+            <tr><td>5억 4,000만원 초과 ~ 9억원 이하</td><td>연 1,000만원 이하</td></tr>
+            <tr><td>9억원 초과</td><td>소득과 무관하게 탈락</td></tr>
+          </tbody>
+        </table>
+        <p class="mini-note">형제·자매는 과세표준 1억 8,000만원이 상한입니다. 부부는 두 사람 모두 소득요건을 넘겨야 합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 임의계속가입 -->
+  <section id="cont" class="card pad wide">
+    <div class="card-head">
+      <h2 class="card-title"><span class="num">3</span>퇴직 직후라면 — 임의계속가입이 유리한가</h2>
+      <span class="mini" id="contVerdict"></span>
+    </div>
+    <p class="muted">퇴직하면 다음 날부터 지역가입자가 되고, 보험료는 소득에 <b>재산까지</b> 붙습니다. 임의계속가입은 퇴직 전 월급 기준으로 36개월까지 낼 수 있는 제도입니다. 두 금액을 넣어보세요.</p>
+    <div class="grid-2">
+      <div>
+        <div class="field">
+          <label for="avgPay">퇴직 전 12개월 평균 보수월액 <span class="unit">(원)</span></label>
+          <input id="avgPay" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 4,000,000">
+          <p class="hint">마지막 달 월급이 아니라 1년 평균입니다.</p>
+        </div>
+        <div class="field">
+          <label for="localPrem">지역가입자 첫 건강보험료 <span class="unit">(원)</span></label>
+          <input id="localPrem" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 250,000">
+          <p class="hint">퇴직 후 처음 받은 고지서의 건강보험료. 장기요양보험료는 빼고 넣으세요.</p>
+        </div>
+      </div>
+      <div class="cont-out">
+        <div class="co-box">
+          <p class="co-lab">임의계속가입 월 보험료</p>
+          <p class="co-num" id="c-vol">—</p>
+          <p class="co-note" id="c-vol-note">평균 보수월액 × 7.19% × 50% 경감</p>
+        </div>
+        <p class="co-diff" id="c-diff">두 금액을 넣으면 매달 차이를 계산합니다.</p>
+      </div>
+    </div>
+    <p class="mini-note">신청은 퇴직 전 18개월 중 직장가입 기간이 통산 1년 이상이어야 하고, 첫 지역보험료 고지서의 <b>납부기한에서 2개월</b>이 지나기 전까지 해야 합니다. 기한을 놓치면 제도를 쓸 수 없습니다.</p>
+  </section>
+
+  <!-- CTA -->
+  <section id="cta" class="cta">
+    <h2>숫자는 나왔는데, 내 서류가 맞는지가 남았습니다</h2>
+    <p>계산기는 조건만 봅니다. 계약서 문구, 임대인 정보, 회사 제출 양식처럼 사람마다 다른 부분은 아래에서 이어서 확인하세요.</p>
+    <div class="cta-grid">
+      <a class="cta-card" href="https://kmong.com/@%EA%B8%80%EB%A1%9C%EB%B2%8C%ED%94%8C%EB%A1%9C%EC%9A%B0" target="_blank" rel="noopener">
+        <span class="cta-kicker">전자책 · 운영자 직접 판매</span>
+        <strong>퇴직·연말정산 전자책 모음</strong>
+        <span class="cta-desc">퇴직 다음 달 건보료, 검진표 재검, 자취 첫 달 고정비까지. 실화면 캡처로 순서만 정리했습니다.</span>
+        <span class="cta-go">크몽에서 보기 →</span>
+      </a>
+      <a class="cta-card" href="https://blog.naver.com/cheatsheet_kr/224499122768" target="_blank" rel="noopener">
+        <span class="cta-kicker">무료 글</span>
+        <strong>집주인 동의 없이 월세 세액공제 신청하기</strong>
+        <span class="cta-desc">간소화에 안 뜨는 이유, 계좌이체 내역만으로 되는 이유, 12월에 미리 볼 것들.</span>
+        <span class="cta-go">글 읽기 →</span>
+      </a>
+      <a class="cta-card" href="https://www.hometax.go.kr" target="_blank" rel="noopener">
+        <span class="cta-kicker">공식</span>
+        <strong>홈택스 연말정산 미리보기</strong>
+        <span class="cta-desc">내 결정세액까지 넣어 정확히 계산하려면 여기서 모의계산을 돌려보세요.</span>
+        <span class="cta-go">홈택스 열기 →</span>
+      </a>
+    </div>
+    <p class="disclosure">크몽 링크는 이 사이트를 운영하는 글로벌플로우가 직접 판매하는 전자책입니다. 가격은 크몽 페이지에서 확인하세요.</p>
+    <!-- 애드센스 자리: 승인 후 아래 div 안에 ins 태그를 넣습니다. 지금은 비어 있어 화면에 나오지 않습니다. -->
+    <div class="ad-slot" aria-hidden="true"></div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq">
+    <h2>많이 묻는 것</h2>
+    <details><summary>집주인한테 말해야 하나요?</summary><p>아니요. 국세청이 안내하는 구비서류는 주민등록표등본, 임대차계약서 사본, 월세 지급 증빙 세 가지입니다. 셋 다 내가 떼거나 내가 가진 것이라 임대인 동의나 인감도장은 필요 없습니다. 현금영수증도 필수가 아니고, 계좌이체 내역이 그대로 증빙이 됩니다.</p></details>
+    <details><summary>홈택스 간소화에 월세 칸이 비어 있어요.</summary><p>정상입니다. 월세액 세액공제 서류 3종은 간소화 서비스에 아예 뜨지 않습니다. 국세청이 모아주는 항목이 아니라서 직접 준비해 회사에 내야 하고, 그래서 1월에 "자료가 없네" 하고 넘기면 그대로 놓치게 됩니다.</p></details>
+    <details><summary>월세 100만원씩 1년 냈으면 얼마인가요?</summary><p>공제 대상은 연 1,000만원까지입니다. 총급여 5,500만원 이하면 1,000만원의 17%인 170만원, 개인지방소득세 10%까지 더하면 187만원이 세금에서 줄어듭니다. 총급여가 5,500만원을 넘으면 15%라서 165만원입니다.</p></details>
+    <details><summary>공제액이 결정세액보다 크면요?</summary><p>결정세액까지만 줄어듭니다. 세금이 50만원인데 공제액이 122만원이면 50만원만 없어지고 나머지는 사라집니다. 회사에 낸 기납부세액이 있으면 그만큼 돌려받는 구조입니다.</p></details>
+    <details><summary>피부양자는 소득만 보나요?</summary><p>둘 다 봅니다. 소득 합계가 연 2,000만원 이하여야 하고, 재산세 과세표준이 5억 4,000만원을 넘으면 소득 기준이 1,000만원으로 내려갑니다. 9억원을 넘으면 소득이 0원이어도 탈락입니다. 집값(시세)이 아니라 과세표준이라서, 시세만 보고 판단하면 틀립니다.</p></details>
+    <details><summary>금융소득 1,000만원은 넘는 부분만 잡히나요?</summary><p>아닙니다. 이자·배당 합계가 1,000만원을 넘으면 넘는 부분이 아니라 전액이 소득에 잡힙니다. 1,200만원이면 1,200만원 전부입니다. 1,000만원 이하일 때만 빠집니다.</p></details>
+    <details><summary>11월에 갑자기 피부양자에서 빠졌다고 연락이 왔어요.</summary><p>11월에 전년도 소득 자료와 6월 1일 기준 재산 과세표준이 새로 반영되기 때문입니다. 연금이 오르거나 공시가격이 오른 해에 흔합니다. 이의가 있으면 공단(1577-1000)에 소득·재산 자료를 확인 요청하고, 그사이 지역가입자 또는 임의계속가입 중 무엇이 싼지 비교해 보세요.</p></details>
+  </section>
+
+  <p class="disclaimer">이 계산기는 2026년 11월 기준 조세특례제한법 제95조의2, 국민건강보험법 시행규칙 별표 1의2와 시행령 제44조를 참고해 만든 참고용 도구입니다. 법령이 바뀌면 결과가 달라집니다. 실제 공제·자격은 국세청(126)과 국민건강보험공단(1577-1000)의 판정을 따르세요.</p>
+
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <div>
+      <p class="foot-brand">세금 30초</p>
+      <p class="foot-meta">운영 글로벌플로우 (GlobalFlow) · 문의 <a href="mailto:dg4708@gmail.com">dg4708@gmail.com</a></p>
+    </div>
+    <nav class="foot-nav" aria-label="바닥 메뉴">
+      <a href="guide.html">계산 기준</a>
+      <a href="about.html">소개</a>
+      <a href="privacy.html">개인정보 처리방침</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261201a"></script>
+</body>
+</html>
