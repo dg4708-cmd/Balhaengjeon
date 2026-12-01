@@ -177,6 +177,7 @@ h1 .accent{color:var(--blue)}
 @media (max-width:760px){.grid-2{grid-template-columns:1fr;gap:4px}}
 .cont-out{background:var(--soft-2);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:2px}
 .co-lab{margin:0;font-size:12.5px;font-weight:700;color:var(--ink-2)}
+.co-num .ph{color:#D1D6DB}
 .co-num{margin:6px 0 0;font-size:28px;font-weight:800;letter-spacing:-0.035em;font-variant-numeric:tabular-nums}
 .co-note{margin:4px 0 0;font-size:11.5px;color:var(--ink-3)}
 .co-diff{margin:14px 0 0;padding-top:12px;border-top:1px dashed var(--line-2);font-size:13px;color:var(--ink-2);line-height:1.6}

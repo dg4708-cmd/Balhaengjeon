@@ -113,8 +113,11 @@
     var total = tax + local;
 
     rTotal.innerHTML = Math.round(total).toLocaleString('ko-KR') + '<small>원</small>';
-    rSub.textContent = '1년에 낸 ' + manwon(annual) + ' 중 공제 대상 ' + manwon(base) +
-      '의 ' + Math.round(rate * 100) + '% — 소득세 ' + won(tax) + ' + 지방소득세 ' + won(local);
+    var pct = Math.round(rate * 100) + '%';
+    rSub.textContent = (annual > CAP
+        ? '1년에 낸 ' + manwon(annual) + ' 중 한도 적용 ' + manwon(base) + '의 ' + pct
+        : '1년에 낸 ' + manwon(annual) + '의 ' + pct)
+      + ' — 소득세 ' + won(tax) + ' + 지방소득세 ' + won(local);
 
     rTax.textContent = won(tax);
     rLocal.textContent = won(local);
@@ -252,7 +255,7 @@
   function calcCont() {
     var pay = digits(avgPay), loc = digits(localPrem);
     if (pay <= 0) {
-      cVol.textContent = '—';
+      cVol.innerHTML = '<span class="ph">—</span>';
       cDiff.textContent = '두 금액을 넣으면 매달 차이를 계산합니다.';
       cVerdict.textContent = '';
       return;
