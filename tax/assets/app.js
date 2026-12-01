@@ -73,7 +73,7 @@
     rTotal.classList.remove('muted');
 
     if (m <= 0) {
-      rTotal.textContent = '—';
+      rTotal.innerHTML = '<span class="ph">—</span>';
       rSub.textContent = '월세와 총급여를 넣으면 바로 계산됩니다.';
       rBars.hidden = true; rRows.hidden = true;
       rNote.textContent = "실제 환급액은 ① 12월 31일 기준 무주택 여부 ② 내 결정세액 ③ 회사 연말정산 처리에 따라 달라집니다. 여기 숫자는 '내야 할 세금이 그만큼 줄어든다'는 뜻입니다.";
@@ -86,7 +86,7 @@
     var rate = 0;
     if (pay <= 0) {
       // 총급여를 모르면 공제율을 정할 수 없습니다. 숫자를 먼저 보여주지 않습니다.
-      rTotal.textContent = '—';
+      rTotal.innerHTML = '<span class="ph">—</span>';
       rSub.textContent = '연 총급여를 넣으면 공제율(17%·15%)이 정해지고 금액이 나옵니다.';
       rBars.hidden = true; rRows.hidden = true;
       rNote.textContent = '총급여는 원천징수영수증이나 회사 급여명세서의 과세 대상 급여 합계입니다.';
