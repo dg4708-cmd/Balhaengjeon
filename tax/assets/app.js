@@ -84,6 +84,15 @@
     var annual = m * n;
     var base = Math.min(annual, CAP);
     var rate = 0;
+    if (pay <= 0) {
+      // 총급여를 모르면 공제율을 정할 수 없습니다. 숫자를 먼저 보여주지 않습니다.
+      rTotal.textContent = '—';
+      rSub.textContent = '연 총급여를 넣으면 공제율(17%·15%)이 정해지고 금액이 나옵니다.';
+      rBars.hidden = true; rRows.hidden = true;
+      rNote.textContent = '총급여는 원천징수영수증이나 회사 급여명세서의 과세 대상 급여 합계입니다.';
+      lastRent = null;
+      return;
+    }
     if (pay > BRACKET_TOP || over70.checked) rate = 0;
     else if (pay <= BRACKET_HIGH && !over45.checked) rate = 0.17;
     else rate = 0.15;
