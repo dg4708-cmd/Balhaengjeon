@@ -255,7 +255,7 @@
   function calcCont() {
     var pay = digits(avgPay), loc = digits(localPrem);
     if (pay <= 0) {
-      cVol.innerHTML = '<span class="ph">—</span>';
+      cVol.innerHTML = '<span class="ph-sm">금액을 넣으면 계산됩니다</span>';
       cDiff.textContent = '두 금액을 넣으면 매달 차이를 계산합니다.';
       cVerdict.textContent = '';
       return;
